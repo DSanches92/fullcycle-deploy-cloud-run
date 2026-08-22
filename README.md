@@ -2,7 +2,7 @@
 
 *Sistema em Go com deploy no Cloud Run - Go Expert*
 
----Desafio Clean Architecture: Listagem de Orders (REST, gRPC e GraphQL) FullCycle - Go Expert
+---
 
 ## Objetivo
 
