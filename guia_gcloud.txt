@@ -1,0 +1,15 @@
+# 1. Criar repositório no Artifact Registry (só rode uma vez)
+gcloud artifacts repositories create cloud-run-source-deploy \
+  --repository-format=docker \
+  --location=us-central1
+
+# 2. Build da imagem
+gcloud builds submit \
+  --tag us-central1-docker.pkg.dev/clima-cep-fullcycle/cloud-run-source-deploy/clima-cep .
+
+# 3. Deploy com o ENV em tempo de execução
+gcloud run deploy clima-cep \
+  --image us-central1-docker.pkg.dev/clima-cep-fullcycle/cloud-run-source-deploy/clima-cep \
+  --region us-central1 \
+  --allow-unauthenticated \
+  --set-env-vars WEATHER_API_KEY=sua-chave-aqui

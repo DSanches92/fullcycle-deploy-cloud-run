@@ -1,0 +1,10 @@
+services:
+  clima-cep:
+    build: .
+    container_name: clima-cep
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      - PORT=8080

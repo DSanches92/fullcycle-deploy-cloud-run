@@ -1,0 +1,6 @@
+.env
+.git
+.gitignore
+*.md
+guia_gcoud.txt
+docker-compose.yml
